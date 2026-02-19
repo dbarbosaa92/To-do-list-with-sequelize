@@ -1,0 +1,29 @@
+<section class="edit-page">
+  <h1>Edite aqui a sua tarefa</h1>
+
+  <form action="/tarefas/atualizar" method="POST" class="form edit-form">
+    <input type="hidden" name="id" value="{{tarefas.id}}">
+
+    <div class="form-control">
+      <label for="tarefa">Tarefa: </label>
+      <input type="text" id="tarefa" name="tarefa" value="{{tarefas.nome}}" required>
+    </div>
+
+    <div class="form-control">
+      <label for="categoria">Categoria: </label>
+      <select id="categoria" name="categoria" required>
+        <option value="">Selecione</option>
+        <option value="Estudo" {{#if (eq tarefas.categoria "Estudo")}}selected{{/if}}>Estudo</option>
+        <option value="Trabalho" {{#if (eq tarefas.categoria "Trabalho")}}selected{{/if}}>Trabalho</option>
+        <option value="Pessoal" {{#if (eq tarefas.categoria "Pessoal")}}selected{{/if}}>Pessoal</option>
+        <option value="Igreja" {{#if (eq tarefas.categoria "Igreja")}}selected{{/if}}>Igreja</option>
+        <option value="Casa" {{#if (eq tarefas.categoria "Casa")}}selected{{/if}}>Casa</option>
+      </select>
+    </div>
+
+    <div class="edit-actions">
+      <input type="submit" value="Salvar alteração">
+      <a href="/" class="btn-cancelar">Cancelar</a>
+    </div>
+  </form>
+</section>

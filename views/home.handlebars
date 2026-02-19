@@ -1,0 +1,35 @@
+<h1>To-do list</h1>
+<section>
+    <div>
+        <form action="/tarefas/add" method="POST" class="form">
+        <label>Digite aqui sua tarefa: </label>
+        <input type="text" name="tarefa" placeholder="Digite aqui sua tarefa" required>
+        <br>
+        <label>Escolha uma categoria: </label>
+        <select name="categoria" required>
+            <option value="">Selecione</option>
+            <option value="Estudo">Estudo</option>
+            <option value="Trabalho">Trabalho</option>
+            <option value="Pessoal">Pessoal</option>
+            <option value="Igreja">Igreja</option>
+            <option value="Casa">Casa</option>
+        </select>
+        <br>
+       <input type="submit" value="Confirmar">
+        </form>
+    </div>
+    
+    <div>
+        <h2>Suas tarefas: </h2>
+        {{#each tarefas}}
+        <div>
+            <p>{{this.nome}} - {{this.categoria}}</p>
+            <form action="/tarefas/delete/{{this.id}}" method="POST">
+                <input type="submit" value="Concluído ✅" class="delete-btn">
+            </form>
+            <a href="/tarefas/editar/{{this.id}}">Editar</a>
+       
+        </div>
+         {{/each}}
+    </div>
+</section>
